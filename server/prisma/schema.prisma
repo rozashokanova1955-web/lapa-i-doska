@@ -7,10 +7,35 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum Role          { CLIENT MANAGER MASTER ADMIN }
-enum OrderStatus   { NEW AWAITING_APPROVAL IN_PRODUCTION READY DELIVERED CANCELLED }
-enum PaymentStatus { UNPAID PREPAID PAID }
-enum StageType     { DRAWING CUTTING ASSEMBLY PAINTING PACKING }
+enum Role {
+  CLIENT
+  MANAGER
+  MASTER
+  ADMIN
+}
+
+enum OrderStatus {
+  NEW
+  AWAITING_APPROVAL
+  IN_PRODUCTION
+  READY
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  UNPAID
+  PREPAID
+  PAID
+}
+
+enum StageType {
+  DRAWING
+  CUTTING
+  ASSEMBLY
+  PAINTING
+  PACKING
+}
 
 model User {
   id             Int      @id @default(autoincrement())
